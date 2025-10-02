@@ -1,0 +1,11 @@
+# Python virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+
+# Environment variables file (for security)
+.env
+
+# VS Code specific settings
+.vscode/

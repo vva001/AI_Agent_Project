@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 科研摘要生成器</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; max-width: 600px; margin: 50px auto; line-height: 1.6; }
+        h1 { color: #333; }
+        form { background-color: #f9f9f9; padding: 20px; border-radius: 8px; }
+        input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        input[type="submit"] { display: block; width: 100%; padding: 10px; margin-top: 10px; border: none; border-radius: 4px; background-color: #007bff; color: white; font-size: 16px; cursor: pointer; }
+        input[type="submit"]:disabled { background-color: #999; cursor: not-allowed; }
+        .result { margin-top: 20px; padding: 20px; border: 1px solid #ddd; background-color: #f0f8ff; border-radius: 8px; white-space: pre-wrap; } /* white-space 用于保留换行 */
+        .result h2 { margin-top: 0; }
+        .loader { margin-top: 10px; text-align: center; display: none; } /* 默认隐藏加载提示 */
+    </style>
+</head>
+<body>
+    <h1>AI 科研摘要生成器</h1>
+    <form id="generate-form" action="/generate" method="post">
+        <label for="topic">输入您的研究主题：</label><br>
+        <input type="text" id="topic" name="topic" value="{{ topic or '' }}" required><br><br>
+        <input type="submit" id="submit-button" value="生成摘要">
+        <div class="loader" id="loader">正在生成中，请稍候...</div>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>“{{ topic }}” 的生成结果：</h2>
+        <p>{{ result }}</p>
+    </div>
+    {% endif %}
+
+    <script>
+        const form = document.getElementById('generate-form');
+        const submitButton = document.getElementById('submit-button');
+        const loader = document.getElementById('loader');
+
+        form.addEventListener('submit', function() {
+            // 禁用按钮，防止重复提交
+            submitButton.disabled = true;
+            // 更改按钮文字
+            submitButton.value = '正在处理...';
+            // 显示加载提示
+            loader.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
