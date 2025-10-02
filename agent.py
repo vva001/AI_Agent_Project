@@ -12,7 +12,7 @@ def generate_abstract(topic: str) -> str:
     """
     根据给定的主题，调用OpenAI API生成一段论文摘要。
     :param topic: 用户输入的研究主题
-    :return: AI生成的文本内容或错误信息
+    :return: AI生成的文git status本内容或错误信息
     """
     if not client:
         return "错误：OpenAI API Key 未配置，请检查您的 .env 文件。"
