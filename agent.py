@@ -24,7 +24,7 @@ def generate_abstract(topic: str) -> str:
     prompt = f"请你扮演一位海洋科学领域的科研助理，针对研究主题“{topic}”，为我生成一段约150字的科研论文摘要或研究思路。"
     
     try:
-        chat_completion = client.chat.com.pletions.create(
+        chat_completion = client.chat.completions.create(
             messages=[
                 {"role": "user", "content": prompt}
             ],
