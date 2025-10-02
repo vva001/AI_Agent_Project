@@ -6,13 +6,6 @@
 
 ---
 
-## 🚀 应用截图
-
-
-![[example.jpg]]
-
-
----
 
 ## ✨ 主要功能
 
@@ -40,7 +33,7 @@
 
 1.  **克隆仓库**
     ```bash
-    git clone [请在这里粘贴您自己的GitHub仓库HTTPS链接]
+    git clone [GitHub仓库HTTPS链接]
     cd ai_agent_project
     ```
 
