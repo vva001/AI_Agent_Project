@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 from dotenv import load_dotenv
 from agent import generate_abstract # 从我们的agent模块导入函数
 
@@ -21,8 +21,8 @@ def generate():
     # 直接调用agent中的函数来获取结果
     result = generate_abstract(topic) 
     
-    # 将用户输入的主题和AI返回的结果，一起传递给网页模板进行显示
-    return render_template('index.html', topic=topic, result=result)
+    # 只返回一个包含结果的JSON对象
+    return jsonify({'result': result})
 
 # 确保直接运行这个python文件时，启动Web服务
 if __name__ == '__main__':
