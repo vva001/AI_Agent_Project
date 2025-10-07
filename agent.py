@@ -1,35 +1,44 @@
+# agent.py (流式响应版本)
 import os
 from zhipuai import ZhipuAI
 
-# 尝试初始化智谱AI客户端
 try:
-    # 我们从环境变量中读取Key，而不是直接写在代码里
     client = ZhipuAI(api_key=os.environ.get("ZHIPUAI_API_KEY"))
 except Exception:
     client = None
 
-def generate_abstract(topic: str) -> str:
+def generate_abstract(topic: str):
     """
-    根据给定的主题，调用智谱AI GLM模型生成一段论文摘要。
-
+    根据给定的主题，以“流”的形式调用智谱AI GLM模型。
+    这个函数现在是一个“生成器”。
     """
     if not client:
-        return "错误：智谱AI API Key 未配置，请检查您的 .env 文件。"
+        yield "错误：智谱AI API Key 未配置，请检查您的 .env 文件。"
+        return
 
     if not topic or not isinstance(topic, str) or len(topic.strip()) == 0:
-        return "错误：输入的主题不能为空。"
+        yield "错误：输入的主题不能为空。"
+        return
 
     prompt = f"请你扮演一位海洋科学领域的科研助理，针对研究主题“{topic}”，为我生成一段约150字的科研论文摘要或研究思路。"
 
     try:
-        # 调用智谱AI的API
+        # 1. 告诉API我们需要一个流
         response = client.chat.completions.create(
-            model="glm-4",  # 或者使用 glm-3-turbo
+            model="glm-4",
             messages=[
                 {"role": "user", "content": prompt},
             ],
+            stream=True,
         )
         
-        return response.choices[0].message.content
+        # 2. 遍历API返回的数据流
+        for chunk in response:
+            # 3. 从每个数据块中提取文字并“产出”
+            content = chunk.choices[0].delta.content
+            if content:
+                yield content
+
     except Exception as e:
-        return f"请求智谱AI API时发生错误: {e}"
+        print(f"--- ERROR in agent.py: {e} ---") # 打印详细错误以供调试
+        yield f"请求智谱AI API时发生错误。"
