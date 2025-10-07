@@ -37,3 +37,35 @@ def generate_abstract(messages: list):
     except Exception as e:
         print(f"--- ERROR in agent.py: {e} ---") # 在终端打印详细错误以供调试
         yield f"请求智谱AI API时发生错误。"
+
+def summarize_text(document_text: str, user_prompt: str):
+    """
+    根据给定的长文本和用户提示，调用AI进行总结。
+    """
+    if not client:
+        yield "错误：智谱AI API Key 未配置..."
+        return
+
+    # 构建一个更适合总结任务的Prompt
+    if user_prompt:
+        prompt = f"请根据以下提供的文档内容，回答用户的问题。用户问题是：“{user_prompt}”。\n\n文档内容如下：\n---\n{document_text}"
+    else:
+        prompt = f"请详细总结以下文档内容：\n\n---\n{document_text}"
+
+    try:
+        response = client.chat.completions.create(
+            model="glm-4",
+            messages=[
+                {"role": "user", "content": prompt},
+            ],
+            stream=True,
+        )
+
+        for chunk in response:
+            content = chunk.choices[0].delta.content
+            if content:
+                yield content
+
+    except Exception as e:
+        print(f"--- ERROR in agent.py summarize_text: {e} ---")
+        yield f"请求智谱AI API进行总结时发生错误。"
